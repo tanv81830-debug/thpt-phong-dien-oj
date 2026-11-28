@@ -94,9 +94,14 @@ export function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-[#BEDEFF]/60 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#3EBED8] shrink-0" />
-          <span>Tài khoản do giáo viên phụ trách cấp.</span>
+        <div className="mt-5 pt-4 border-t border-[#BEDEFF]/60 dark:border-slate-800 text-[11px] text-slate-500 space-y-1">
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#3EBED8] shrink-0" />
+            <span>Tài khoản do giáo viên phụ trách cấp.</span>
+          </div>
+          <div className="text-[10px] text-slate-400">
+            Xây dựng bởi Văn Đình Tấn (B3/2025-2028)
+          </div>
         </div>
       </div>
     </div>

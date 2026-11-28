@@ -123,6 +123,11 @@ export default function Layout({ children, fullWidth = false }) {
       </header>
 
       <main className={`flex-1 ${fullWidth ? '' : 'max-w-[1280px] w-full mx-auto px-4 py-4'}`}>{children}</main>
+      {!fullWidth && (
+        <footer className="border-t border-[#BEDEFF]/70 bg-white/70 py-3 text-center text-[11px] text-slate-500">
+          THPT Phong Điền OJ · Xây dựng bởi <span className="font-medium text-slate-700">Văn Đình Tấn (B3/2025-2028)</span>
+        </footer>
+      )}
     </div>
   );
 }
