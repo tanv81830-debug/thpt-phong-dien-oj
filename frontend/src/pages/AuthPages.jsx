@@ -35,10 +35,10 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFFF99] dark:bg-slate-950 px-4">
-      <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-slate-800 rounded-2xl p-8 text-slate-900 dark:text-slate-100 shadow-lg shadow-amber-900/5">
+    <div className="min-h-screen flex items-center justify-center bg-[#F9F5F6] dark:bg-slate-950 px-4">
+      <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-[#BEDEFF] dark:border-slate-800 rounded-2xl p-8 text-slate-900 dark:text-slate-100 shadow-lg shadow-[#BEDEFF]/30">
         <div className="flex items-center gap-3.5 mb-6">
-          <BrandLogo size={46} />
+          <BrandLogo size={48} />
           <div>
             <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">THPT Phong Điền OJ</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -65,7 +65,7 @@ export function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Tên đăng nhập"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-slate-900 dark:focus:border-amber-400 focus:bg-white transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#F9F5F6] dark:bg-slate-950 border border-[#BEDEFF] dark:border-slate-800 text-sm focus:outline-none focus:border-[#3EBED8] focus:bg-white transition-colors"
               />
             </div>
           </div>
@@ -80,7 +80,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-slate-900 dark:focus:border-amber-400 focus:bg-white transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#F9F5F6] dark:bg-slate-950 border border-[#BEDEFF] dark:border-slate-800 text-sm focus:outline-none focus:border-[#3EBED8] focus:bg-white transition-colors"
               />
             </div>
           </div>
@@ -88,14 +88,14 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-slate-950 disabled:opacity-50 font-semibold text-sm text-[#FFFF99] transition-colors shadow-sm"
+            className="w-full py-2.5 rounded-xl bg-[#3EBED8] hover:bg-[#2EAAC4] disabled:opacity-50 font-semibold text-sm text-white transition-colors shadow-sm"
           >
             {busy ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+        <div className="mt-5 pt-4 border-t border-[#BEDEFF]/60 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#3EBED8] shrink-0" />
           <span>Tài khoản do giáo viên phụ trách cấp.</span>
         </div>
       </div>

@@ -54,15 +54,15 @@ export function DashboardPage() {
       )}
 
       {data.teacherNote && (
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 text-xs shadow-sm">
-          <span className="font-semibold text-slate-900 dark:text-white">Nhận xét giáo viên: </span>
+        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-[#BEDEFF] dark:border-slate-800 text-xs shadow-sm">
+          <span className="font-semibold text-[#2396AE] dark:text-[#3EBED8]">Nhận xét giáo viên: </span>
           <span className="text-slate-700 dark:text-slate-300">{data.teacherNote}</span>
         </div>
       )}
 
       {/* Top Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="md:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 shadow-sm">
+        <div className="md:col-span-2 p-5 rounded-xl bg-white dark:bg-slate-900 border border-[#BEDEFF] dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between mb-2">
             <div>
               <div className="text-xs text-slate-500">Chỉ tiêu hôm nay ({data.todayVN})</div>
@@ -70,15 +70,15 @@ export function DashboardPage() {
                 {data.acToday}/{data.quota} <span className="text-sm font-normal text-slate-500">bài AC</span>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFFF99] text-slate-900 font-semibold text-xs border border-amber-300/70">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#BEDEFF]/55 text-slate-900 font-semibold text-xs border border-[#BEDEFF]">
               <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-600" />
               <span>{data.streak} ngày</span>
             </div>
           </div>
-          <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-3">
+          <div className="w-full h-2 rounded-full bg-[#F9F5F6] dark:bg-slate-800 overflow-hidden mt-3">
             <div
               className={`h-full transition-all duration-500 ${
-                data.acToday >= data.quota ? 'bg-emerald-500' : 'bg-slate-900 dark:bg-amber-400'
+                data.acToday >= data.quota ? 'bg-emerald-500' : 'bg-[#3EBED8]'
               }`}
               style={{ width: `${pctQuota}%` }}
             />
@@ -90,7 +90,7 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 shadow-sm">
+        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-[#BEDEFF] dark:border-slate-800 shadow-sm">
           <div className="text-xs text-slate-500">Tích lũy toàn khóa</div>
           <div className="text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 mt-1">{data.totalAc} bài AC</div>
           <div className="text-xs text-slate-500 mt-2">

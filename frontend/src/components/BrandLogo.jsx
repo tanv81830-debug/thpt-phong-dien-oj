@@ -1,50 +1,36 @@
 import React from 'react';
 
-export default function BrandLogo({ size = 36 }) {
+export default function BrandLogo({ size = 38 }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 48 48"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="shrink-0"
       aria-label="THPT Phong Điền OJ"
     >
-      {/* Outer sleek rounded square in deep royal navy with warm gold border */}
-      <rect x="2" y="2" width="44" height="44" rx="12" fill="#0F172A" />
-      <rect x="3" y="3" width="42" height="42" rx="11" stroke="#F59E0B" strokeOpacity="0.65" strokeWidth="1.5" />
-      {/* Subtle inner corner highlight */}
-      <path d="M12 10H36" stroke="#FFFF99" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
-      {/* Geometric code chevron + PĐ monogram */}
-      <path
-        d="M15 18L10 24L15 30"
-        stroke="#FFFF99"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M33 18L38 24L33 30"
-        stroke="#FFFF99"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <text
-        x="24"
-        y="28"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontSize="13.5"
-        fontWeight="700"
-        fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        letterSpacing="-0.5"
-      >
-        PĐ
-      </text>
-      {/* Gold accent dot */}
-      <circle cx="24" cy="36" r="1.8" fill="#F59E0B" />
+      {/* Crisp white rounded container with soft #BEDEFF border */}
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFFFF" stroke="#BEDEFF" strokeWidth="2" />
+      {/* Top-right faceted magenta/plum ribbon (D/P upper wing) */}
+      <polygon points="24,10 34,16 24,22" fill="#9A316B" />
+      <polygon points="34,16 34,28 24,22" fill="#B23F7C" />
+      <polygon points="34,16 44,22 34,28" fill="#8C2960" />
+      <polygon points="44,22 44,34 34,28" fill="#B64380" />
+      <polygon points="44,22 54,28 44,34" fill="#9A316B" />
+      <polygon points="54,28 54,40 44,34" fill="#89275E" />
+      <polygon points="44,34 54,40 44,46" fill="#9E336E" />
+      <polygon points="34,40 44,34 44,46" fill="#A93A76" />
+      {/* Bottom-left faceted amber/gold ribbon (P/D lower wing) */}
+      <polygon points="24,22 34,28 24,34" fill="#F5A623" />
+      <polygon points="14,28 24,22 24,34" fill="#FDB827" />
+      <polygon points="14,28 24,34 14,40" fill="#F59E0B" />
+      <polygon points="24,34 24,46 14,40" fill="#FBBF24" />
+      <polygon points="24,34 34,40 24,46" fill="#F5A623" />
+      <polygon points="34,40 34,52 24,46" fill="#FDB827" />
+      <polygon points="34,40 44,46 34,52" fill="#F59E0B" />
+      <polygon points="44,46 44,56 34,52" fill="#FBBF24" />
     </svg>
   );
 }

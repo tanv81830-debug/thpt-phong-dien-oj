@@ -25,12 +25,12 @@ export default function Layout({ children, fullWidth = false }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFF99]/35 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      <header className="sticky top-0 z-40 h-14 border-b border-amber-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-[#F9F5F6] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <header className="sticky top-0 z-40 h-14 border-b border-[#BEDEFF] dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
         <div className="max-w-[1600px] mx-auto h-full px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2.5 shrink-0">
-              <BrandLogo size={34} />
+              <BrandLogo size={36} />
               <div className="leading-tight">
                 <div className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">THPT Phong Điền OJ</div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Đội tuyển Tin học</div>
@@ -47,8 +47,8 @@ export default function Layout({ children, fullWidth = false }) {
                     to={it.to}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-slate-900 text-[#FFFF99] dark:bg-amber-400 dark:text-slate-950'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#FFFF99]/50 dark:hover:bg-slate-800'
+                        ? 'bg-[#3EBED8] text-white shadow-sm'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-[#BEDEFF]/45 dark:hover:bg-slate-800'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -63,13 +63,13 @@ export default function Layout({ children, fullWidth = false }) {
             <button
               onClick={() => setDark(!dark)}
               title="Đổi giao diện Sáng/Tối"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-[#FFFF99]/50 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-[#BEDEFF]/45 dark:hover:bg-slate-800 transition-colors"
             >
               {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {user && (
-              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-amber-200/80 dark:border-slate-800">
+              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#BEDEFF] dark:border-slate-800">
                 <div className="text-right">
                   <div className="text-xs font-semibold">{user.fullName}</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
