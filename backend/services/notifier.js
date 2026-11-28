@@ -622,7 +622,7 @@ async function handleIncomingZaloUpdate(updateObj) {
   const chatId = String(msg.chat?.id || msg.from?.id || '').trim();
   const chatType = String(msg.chat?.chat_type || 'PRIVATE').toUpperCase() === 'GROUP' ? 'GROUP' : 'PRIVATE';
   const senderName = String(msg.from?.display_name || msg.from?.name || msg.chat?.name || 'Giáo viên').trim();
-  const textRaw = String(msg.text ?? '').trim();
+  let textRaw = String(msg.text ?? '').trim();
 
   if (!chatId || !textRaw) return { handled: false, reason: 'no_text' };
 
@@ -638,6 +638,14 @@ async function handleIncomingZaloUpdate(updateObj) {
         DELETE FROM zalo_processed_messages
         WHERE rowid NOT IN (SELECT rowid FROM zalo_processed_messages ORDER BY rowid DESC LIMIT 5000)
       `);
+    }
+  }
+
+  // In GROUP chats, Zalo delivers messages that @mention the bot (e.g. "@Bot Name /dangkynhom ...")
+  if (chatType === 'GROUP' && textRaw.startsWith('@')) {
+    const slashIdx = textRaw.indexOf('/');
+    if (slashIdx > 0) {
+      textRaw = textRaw.slice(slashIdx).trim();
     }
   }
 
