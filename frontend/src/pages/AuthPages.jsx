@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Lock, User, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch, setToken } from '../api';
+import BrandLogo from '../components/BrandLogo';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -34,29 +35,29 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFFFCC] dark:bg-[#181712] px-4">
-      <div className="w-full max-w-sm bg-[#FFFDF2] dark:bg-[#222018] border border-[#DFD8AC] dark:border-[#353124] rounded-xl p-7 text-[#2B2618] dark:text-[#EFEAD8] shadow-sm">
-        <div className="mb-6">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1F4D3A] text-[#FFFFCC] font-mono text-sm font-bold mb-3">
-            PĐ
+    <div className="min-h-screen flex items-center justify-center bg-[#FFFF99] dark:bg-slate-950 px-4">
+      <div className="w-full max-w-sm bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-slate-800 rounded-2xl p-8 text-slate-900 dark:text-slate-100 shadow-lg shadow-amber-900/5">
+        <div className="flex items-center gap-3.5 mb-6">
+          <BrandLogo size={46} />
+          <div>
+            <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">THPT Phong Điền OJ</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Luyện thi HSG Tin học, Tin học trẻ &amp; ICPC
+            </p>
           </div>
-          <h1 className="text-lg font-semibold tracking-tight">THPT Phong Điền OJ</h1>
-          <p className="text-xs text-[#6E6548] dark:text-[#B5AD94] mt-0.5">
-            Luyện thi HSG Tin học, Tin học trẻ &amp; ICPC
-          </p>
         </div>
 
         {err && (
-          <div className="mb-4 px-3 py-2.5 rounded-lg bg-rose-600/10 border border-rose-600/25 text-rose-700 dark:text-rose-400 text-xs">
+          <div className="mb-4 px-3 py-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs">
             {err}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[#4A422B] dark:text-[#D5CEB8] mb-1.5">Tên đăng nhập</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Tên đăng nhập</label>
             <div className="relative">
-              <User className="w-4 h-4 text-[#857B5A] absolute left-3 top-2.5" />
+              <User className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
                 autoFocus
@@ -64,22 +65,22 @@ export function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Tên đăng nhập"
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FFFFE6] dark:bg-[#181712] border border-[#DDD5A5] dark:border-[#3A3628] text-sm focus:outline-none focus:border-[#1F4D3A] dark:focus:border-[#6EE7B7] transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-slate-900 dark:focus:border-amber-400 focus:bg-white transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#4A422B] dark:text-[#D5CEB8] mb-1.5">Mật khẩu</label>
+            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Mật khẩu</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#857B5A] absolute left-3 top-2.5" />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FFFFE6] dark:bg-[#181712] border border-[#DDD5A5] dark:border-[#3A3628] text-sm focus:outline-none focus:border-[#1F4D3A] dark:focus:border-[#6EE7B7] transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-slate-900 dark:focus:border-amber-400 focus:bg-white transition-colors"
               />
             </div>
           </div>
@@ -87,14 +88,14 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-2.5 rounded-lg bg-[#1F4D3A] hover:bg-[#173B2C] disabled:opacity-50 font-medium text-sm text-[#FFFFCC] transition-colors"
+            className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-slate-950 disabled:opacity-50 font-semibold text-sm text-[#FFFF99] transition-colors shadow-sm"
           >
             {busy ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
 
-        <div className="mt-5 pt-4 border-t border-[#EAE4BE] dark:border-[#332F23] text-[11px] text-[#6E6548] dark:text-[#A8A088] flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#1F4D3A] dark:text-[#6EE7B7] shrink-0" />
+        <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-amber-600 shrink-0" />
           <span>Tài khoản do giáo viên phụ trách cấp.</span>
         </div>
       </div>
