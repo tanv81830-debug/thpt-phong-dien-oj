@@ -76,7 +76,15 @@ function getCapabilities() {
   }
 
   const hasPrlimit = process.platform === 'linux' && commandExists('prlimit');
-  const hasUnshare = process.platform === 'linux' && commandExists('unshare');
+  let hasUnshare = false;
+  if (process.platform === 'linux' && commandExists('unshare')) {
+    try {
+      const testUnshare = spawnSync('unshare', ['-n', 'true'], { stdio: 'ignore', timeout: 2000 });
+      hasUnshare = testUnshare.status === 0;
+    } catch {
+      hasUnshare = false;
+    }
+  }
 
   cachedCapabilities = {
     cppCmd,
