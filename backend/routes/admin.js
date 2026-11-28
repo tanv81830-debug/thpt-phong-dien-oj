@@ -790,7 +790,10 @@ router.post('/problems', async (req, res) => {
     if (b.notifyZalo) {
       const recipients = db.prepare('SELECT * FROM zalo_recipients WHERE active = 1 AND is_blocked = 0').all();
       if (recipients.length > 0) {
-        const publicUrl = config.getPublicUrl();
+        const publicUrl =
+          typeof config.getPublicUrl === 'function'
+            ? config.getPublicUrl()
+            : (process.env.RENDER_EXTERNAL_URL || config.PUBLIC_URL || 'https://thpt-phong-dien-oj.onrender.com').replace(/\/$/, '');
         const stars = '⭐'.repeat(Math.max(1, Math.min(5, Number(b.difficulty) || 1)));
         const msg =
           `📝 BÀI TẬP MỚI TRÊN THPT PHONG ĐIỀN OJ\n` +
