@@ -1162,6 +1162,28 @@ function AdminZaloTab() {
   const [holidayForm, setHolidayForm] = useState({ dateVn: '', title: '' });
   const [manualRec, setManualRec] = useState({ name: '', chatId: '', type: 'PRIVATE' });
   const [sendingTest, setSendingTest] = useState(false);
+  const [broadcastMsg, setBroadcastMsg] = useState('');
+  const [sendingBroadcast, setSendingBroadcast] = useState(false);
+
+  const sendBroadcast = async (e) => {
+    e.preventDefault();
+    if (!broadcastMsg.trim()) return;
+    setSendingBroadcast(true);
+    try {
+      const res = await apiFetch('/api/admin/notifications/broadcast', {
+        method: 'POST',
+        body: JSON.stringify({ message: broadcastMsg.trim() }),
+      });
+      const okCnt = (res.results || []).filter((x) => x.ok).length;
+      alert(`Đã gửi thông báo tới ${res.results.length} người/nhóm nhận (Thành công: ${okCnt}).`);
+      setBroadcastMsg('');
+      load();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSendingBroadcast(false);
+    }
+  };
 
   const load = async () => {
     const d = await apiFetch('/api/admin/notifications/settings');
@@ -1369,6 +1391,34 @@ function AdminZaloTab() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* 2.5. Custom Teacher Broadcast to Zalo Bot */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/80 dark:border-slate-800 p-5 space-y-3 shadow-sm">
+        <h3 className="font-bold text-base">Soạn &amp; gửi thông báo qua Zalo Bot</h3>
+        <p className="text-xs text-slate-500">
+          Gửi thông báo trực tiếp tới toàn bộ giáo viên và nhóm Zalo đang bật nhận tin.
+        </p>
+        <form onSubmit={sendBroadcast} className="space-y-3">
+          <textarea
+            rows={3}
+            required
+            value={broadcastMsg}
+            onChange={(e) => setBroadcastMsg(e.target.value)}
+            placeholder="Nhập nội dung thông báo (ví dụ: Lịch thi thử tối nay lúc 19:30, các em chuẩn bị...)"
+            className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-slate-900 dark:focus:border-amber-400"
+          />
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={sendingBroadcast || !broadcastMsg.trim()}
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-slate-950 disabled:opacity-50 text-[#FFFF99] font-semibold flex items-center gap-1.5"
+            >
+              <Send className="w-3.5 h-3.5" />
+              {sendingBroadcast ? 'Đang gửi...' : 'Gửi thông báo tới tất cả'}
+            </button>
+          </div>
+        </form>
       </div>
 
       {/* 3. Recipients Table (Name, Type PRIVATE/GROUP, Registration Method, Date, Status, Actions) */}

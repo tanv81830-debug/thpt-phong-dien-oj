@@ -1431,6 +1431,32 @@ router.post('/notifications/test-send', async (req, res) => {
   res.json({ ok: true, results });
 });
 
+// Broadcast custom teacher announcement to all active Zalo recipients & groups
+router.post('/notifications/broadcast', async (req, res) => {
+  const rawMessage = String(req.body?.message || '').trim();
+  if (!rawMessage) {
+    return res.status(400).json({ error: 'Vui lòng nhập nội dung thông báo.' });
+  }
+  const db = getDb();
+  const recipients = db.prepare('SELECT * FROM zalo_recipients WHERE active = 1 AND is_blocked = 0').all();
+  if (recipients.length === 0) {
+    return res.status(400).json({ error: 'Chưa có người nhận hoặc nhóm Zalo nào đang kích hoạt.' });
+  }
+  const senderName = req.user?.fullName || 'Giáo viên';
+  const text = `📢 THÔNG BÁO TỪ ${senderName.toUpperCase()}:\n\n${rawMessage}`;
+  const results = [];
+  for (const r of recipients) {
+    const out = await notifier.sendAndLog({
+      recipientName: r.name,
+      chatId: r.chat_id,
+      content: text,
+      reportType: 'broadcast',
+    });
+    results.push({ recipient: r.name, ...out });
+  }
+  res.json({ ok: true, results });
+});
+
 // Resend a logged notification
 router.post('/notifications/logs/:id/resend', async (req, res) => {
   const db = getDb();
