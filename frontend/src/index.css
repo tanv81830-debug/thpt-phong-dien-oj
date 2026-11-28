@@ -4,27 +4,27 @@
 
 @layer base {
   body {
-    @apply antialiased bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900;
+    @apply antialiased bg-[#FFFFCC] text-[#2B2618] dark:bg-[#181712] dark:text-[#EFEAD8] selection:bg-[#1F4D3A] selection:text-[#FFFFCC];
   }
 }
 
 .markdown-body h1, .markdown-body h2, .markdown-body h3 {
-  @apply font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mt-5 mb-2;
+  @apply font-semibold tracking-tight text-[#2B2618] dark:text-[#F5F1E0] mt-5 mb-2;
 }
-.markdown-body h2 { @apply text-lg border-b border-zinc-200 dark:border-zinc-800 pb-1.5; }
+.markdown-body h2 { @apply text-lg border-b border-[#E2DCB4] dark:border-[#343022] pb-1.5; }
 .markdown-body h3 { @apply text-base; }
-.markdown-body p { @apply my-2.5 leading-relaxed text-zinc-700 dark:text-zinc-300; }
-.markdown-body ul { @apply list-disc pl-5 my-2 space-y-1 text-zinc-700 dark:text-zinc-300; }
-.markdown-body ol { @apply list-decimal pl-5 my-2 space-y-1 text-zinc-700 dark:text-zinc-300; }
+.markdown-body p { @apply my-2.5 leading-relaxed text-[#3D3624] dark:text-[#D8D1BA]; }
+.markdown-body ul { @apply list-disc pl-5 my-2 space-y-1 text-[#3D3624] dark:text-[#D8D1BA]; }
+.markdown-body ol { @apply list-decimal pl-5 my-2 space-y-1 text-[#3D3624] dark:text-[#D8D1BA]; }
 .markdown-body code {
-  @apply font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-200;
+  @apply font-mono text-xs px-1.5 py-0.5 rounded bg-[#F3EEBA] dark:bg-[#2B281E] text-[#1F4D3A] dark:text-[#A7E3C6];
 }
 .markdown-body pre {
-  @apply p-3.5 my-3 rounded-lg bg-zinc-900 text-zinc-100 border border-zinc-800 overflow-x-auto text-xs font-mono;
+  @apply p-3.5 my-3 rounded-lg bg-[#1E1D17] text-[#F5F1E0] border border-[#343022] overflow-x-auto text-xs font-mono;
 }
 .markdown-body pre code {
-  @apply bg-transparent p-0 text-zinc-100;
+  @apply bg-transparent p-0 text-[#F5F1E0];
 }
 .markdown-body blockquote {
-  @apply border-l-2 border-zinc-400 dark:border-zinc-600 pl-3 text-zinc-600 dark:text-zinc-400 my-2.5;
+  @apply border-l-2 border-[#1F4D3A] dark:border-[#6EE7B7] pl-3 text-[#5C5339] dark:text-[#B8B097] my-2.5;
 }

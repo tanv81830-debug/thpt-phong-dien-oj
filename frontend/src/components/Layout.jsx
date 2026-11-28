@@ -24,17 +24,17 @@ export default function Layout({ children, fullWidth = false }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      <header className="sticky top-0 z-40 h-14 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-[#FFFFCC] dark:bg-[#181712] text-[#2B2618] dark:text-[#EFEAD8]">
+      <header className="sticky top-0 z-40 h-14 border-b border-[#E2DCB4] dark:border-[#332F23] bg-[#FFFDF0]/95 dark:bg-[#201E16]/95 backdrop-blur">
         <div className="max-w-[1600px] mx-auto h-full px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-2.5 shrink-0">
-              <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-mono text-xs font-bold">
+              <div className="w-8 h-8 rounded-lg bg-[#1F4D3A] text-[#FFFFCC] flex items-center justify-center font-mono text-xs font-bold">
                 PĐ
               </div>
               <div className="leading-tight">
-                <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">THPT Phong Điền OJ</div>
-                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-normal">Đội tuyển Tin học</div>
+                <div className="text-sm font-semibold tracking-tight text-[#2B2618] dark:text-[#F5F1E0]">THPT Phong Điền OJ</div>
+                <div className="text-[11px] text-[#6E6548] dark:text-[#ABA38B] font-normal">Đội tuyển Tin học</div>
               </div>
             </Link>
 
@@ -48,8 +48,8 @@ export default function Layout({ children, fullWidth = false }) {
                     to={it.to}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900'
+                        ? 'bg-[#1F4D3A] text-[#FFFFCC]'
+                        : 'text-[#5C5339] dark:text-[#C4BCA3] hover:text-[#2B2618] dark:hover:text-[#F5F1E0] hover:bg-[#F3EEBA] dark:hover:bg-[#2C291E]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -64,16 +64,16 @@ export default function Layout({ children, fullWidth = false }) {
             <button
               onClick={() => setDark(!dark)}
               title="Đổi giao diện Sáng/Tối"
-              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+              className="p-2 rounded-lg text-[#5C5339] dark:text-[#C4BCA3] hover:bg-[#F3EEBA] dark:hover:bg-[#2C291E] transition-colors"
             >
               {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {user && (
-              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-zinc-200 dark:border-zinc-800">
+              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#E2DCB4] dark:border-[#332F23]">
                 <div className="text-right">
                   <div className="text-xs font-medium">{user.fullName}</div>
-                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="text-[11px] text-[#6E6548] dark:text-[#ABA38B]">
                     @{user.username} · {user.role === 'admin' ? 'Giáo viên' : `Tuần ${user.currentWeek || 1}`}
                   </div>
                 </div>
