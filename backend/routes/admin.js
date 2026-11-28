@@ -644,6 +644,74 @@ router.post('/problems/parse-file', upload.single('file'), (req, res) => {
   }
 });
 
+// Generate C++17 and Python 3 reference solutions via Groq API (GROQ_API_KEY env var)
+router.post('/problems/generate-solution', async (req, res) => {
+  const apiKey = (process.env.GROQ_API_KEY || '').trim();
+  if (!apiKey) {
+    return res.status(400).json({ error: 'Chưa cấu hình GROQ_API_KEY trên máy chủ.' });
+  }
+  const b = req.body || {};
+  const statement = String(b.statementMd || '').trim();
+  if (!statement) {
+    return res.status(400).json({ error: 'Vui lòng nhập nội dung đề bài trước khi sinh lời giải.' });
+  }
+  const ioHint =
+    b.ioMode === 'file' && b.inputFile && b.outputFile
+      ? `Chú ý File I/O: đọc từ file "${b.inputFile}" và ghi ra file "${b.outputFile}" (C++ dùng freopen, Python mở file).`
+      : 'Đọc từ stdin và ghi ra stdout.';
+
+  const prompt = [
+    `Tiêu đề: ${b.title || 'Bài tập Tin học'}`,
+    `Đề bài:\n${statement}`,
+    b.inputFormat ? `Input: ${b.inputFormat}` : '',
+    b.outputFormat ? `Output: ${b.outputFormat}` : '',
+    b.constraintsText ? `Giới hạn: ${b.constraintsText}` : '',
+    ioHint,
+    'Hãy viết lời giải chuẩn, tối ưu thời gian/bộ nhớ cho cả C++17 và Python 3.',
+    'Trả về DUY NHẤT JSON hợp lệ có đúng 2 khóa: "solutionCpp" (chuỗi code C++17 hoàn chỉnh) và "solutionPy" (chuỗi code Python 3 hoàn chỉnh). Không giải thích thêm.',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  try {
+    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        temperature: 0.1,
+        response_format: { type: 'json_object' },
+        messages: [
+          {
+            role: 'system',
+            content:
+              'You are an expert competitive programming coach (IOI/ICPC). Return strict JSON with keys "solutionCpp" and "solutionPy" containing complete, clean, bug-free source code.',
+          },
+          { role: 'user', content: prompt },
+        ],
+      }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => '');
+      return res.status(502).json({ error: `Groq API lỗi HTTP ${resp.status}: ${errText.slice(0, 180)}` });
+    }
+    const data = await resp.json();
+    const raw = data?.choices?.[0]?.message?.content || '{}';
+    const parsed = JSON.parse(raw);
+    res.json({
+      ok: true,
+      solutionCpp: String(parsed.solutionCpp || ''),
+      solutionPy: String(parsed.solutionPy || ''),
+    });
+  } catch (err) {
+    res.status(500).json({ error: `Không thể sinh lời giải AI: ${err.message}` });
+  }
+});
+
 router.post('/problems', async (req, res) => {
   const b = req.body || {};
   if (!b.title || !b.statementMd || !b.sourceName) {

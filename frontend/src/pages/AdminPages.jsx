@@ -583,6 +583,37 @@ function AdminProblemsTab() {
   const [assignSelected, setAssignSelected] = useState([]);
   const [assignForm, setAssignForm] = useState({ userId: '', weekNumber: 1, dueAt: '', note: '', isRequired: true });
   const [verifyMsg, setVerifyMsg] = useState('');
+  const [generatingSol, setGeneratingSol] = useState(false);
+
+  const handleGenerateSolutions = async () => {
+    if (!draft.statementMd?.trim()) return alert('Vui lòng nhập đề bài trước.');
+    setGeneratingSol(true);
+    try {
+      const res = await apiFetch('/api/admin/problems/generate-solution', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: draft.title,
+          statementMd: draft.statementMd,
+          inputFormat: draft.inputFormat,
+          outputFormat: draft.outputFormat,
+          constraintsText: draft.constraintsText,
+          ioMode: draft.ioMode,
+          inputFile: draft.inputFile,
+          outputFile: draft.outputFile,
+        }),
+      });
+      setDraft((prev) => ({
+        ...prev,
+        solutionCpp: res.solutionCpp || prev.solutionCpp,
+        solutionPy: res.solutionPy || prev.solutionPy,
+      }));
+      alert('Đã tự sinh lời giải chuẩn C++17 và Python 3!');
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setGeneratingSol(false);
+    }
+  };
 
   const emptyProb = {
     id: null,
@@ -887,14 +918,38 @@ function AdminProblemsTab() {
             </div>
           </div>
 
-          <div>
-            <label className="font-bold block mb-1">Lời giải chuẩn C++17 (dùng để sinh output & chấm thử bắt buộc trước khi Xuất bản)</label>
-            <textarea
-              rows={5}
-              value={draft.solutionCpp}
-              onChange={(e) => setDraft({ ...draft, solutionCpp: e.target.value })}
-              className="w-full p-3 rounded-xl bg-slate-950 text-slate-100 font-mono"
-            />
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="font-bold">Lời giải chuẩn C++17 &amp; Python 3 (dùng để chấm thử trước khi Xuất bản)</label>
+              <button
+                type="button"
+                onClick={handleGenerateSolutions}
+                disabled={generatingSol}
+                className="px-3 py-1.5 rounded-lg bg-[#3EBED8] hover:bg-[#2EAAC4] disabled:opacity-50 text-white font-semibold text-xs transition-colors"
+              >
+                {generatingSol ? 'Đang sinh lời giải...' : 'Tự sinh lời giải C++ & Python (AI)'}
+              </button>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div>
+                <div className="text-[11px] font-semibold text-slate-500 mb-1">C++17</div>
+                <textarea
+                  rows={6}
+                  value={draft.solutionCpp}
+                  onChange={(e) => setDraft({ ...draft, solutionCpp: e.target.value })}
+                  className="w-full p-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs"
+                />
+              </div>
+              <div>
+                <div className="text-[11px] font-semibold text-slate-500 mb-1">Python 3</div>
+                <textarea
+                  rows={6}
+                  value={draft.solutionPy}
+                  onChange={(e) => setDraft({ ...draft, solutionPy: e.target.value })}
+                  className="w-full p-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Testcases list */}
