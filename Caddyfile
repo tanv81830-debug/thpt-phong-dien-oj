@@ -1,0 +1,5 @@
+# Thay oj.thptphongdien.edu.vn bằng tên miền thật của bạn (đã trỏ A record về IP Public của VPS)
+oj.thptphongdien.edu.vn {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000
+}

@@ -1,0 +1,17 @@
+services:
+  phongdien-oj:
+    build: .
+    container_name: phongdien-oj
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+      - ./uploads:/app/uploads
+    deploy:
+      resources:
+        limits:
+          memory: 768M
