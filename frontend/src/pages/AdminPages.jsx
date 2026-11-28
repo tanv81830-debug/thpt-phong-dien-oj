@@ -605,6 +605,7 @@ function AdminProblemsTab() {
     attachmentUrl: '',
     solutionCpp: '#include <bits/stdc++.h>\nusing namespace std;\nint main(){ long long a,b; cin>>a>>b; cout<<a+b<<"\\n"; }',
     solutionPy: 'a, b = map(int, input().split())\nprint(a + b)\n',
+    notifyZalo: true,
     samples: [{ input: '3 5', output: '8', explanation: '' }],
     testcases: [
       { test_index: 1, input: '3 5\n', output: '8\n', points: 50, subtask_id: 1 },
@@ -826,10 +827,47 @@ function AdminProblemsTab() {
                 />
               </>
             )}
-            <label className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 cursor-pointer text-center">
+            <label className="px-3 py-2 rounded-lg bg-[#BEDEFF]/50 hover:bg-[#BEDEFF]/80 text-slate-900 font-medium cursor-pointer text-center">
+              📄 Đọc file đề (.docx / .txt / .md)
+              <input
+                type="file"
+                accept=".docx,.txt,.md"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const fd = new FormData();
+                  fd.append('file', file);
+                  try {
+                    const r = await apiFetch('/api/admin/problems/parse-file', { method: 'POST', body: fd });
+                    setDraft((prev) => ({
+                      ...prev,
+                      title: prev.title || r.title || '',
+                      statementMd: r.statementMd || prev.statementMd,
+                    }));
+                    alert('Đã đọc nội dung file đề vào khung soạn thảo!');
+                  } catch (err) {
+                    alert(err.message);
+                  } finally {
+                    e.target.value = '';
+                  }
+                }}
+                className="hidden"
+              />
+            </label>
+            <label className="px-3 py-2 rounded-lg bg-slate-100 cursor-pointer text-center">
               📎 Đính kèm PDF/Ảnh đề scan {draft.attachmentUrl ? '✅' : ''}
               <input type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" onChange={handleAttachmentUpload} className="hidden" />
             </label>
+            {!draft.id && (
+              <label className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={draft.notifyZalo !== false}
+                  onChange={(e) => setDraft({ ...draft, notifyZalo: e.target.checked })}
+                />
+                <span className="font-medium">Tự động báo bài mới lên Zalo Bot</span>
+              </label>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

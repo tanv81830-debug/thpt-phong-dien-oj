@@ -605,7 +605,46 @@ router.post('/upload-attachment', upload.single('file'), (req, res) => {
 });
 
 // Create or Update Problem
-router.post('/problems', (req, res) => {
+// Parse .txt / .md / .docx problem file and return extracted title + statementMd
+router.post('/problems/parse-file', upload.single('file'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'Vui lòng chọn file đề (.docx, .txt, .md).' });
+  const ext = path.extname(req.file.originalname || '').toLowerCase();
+  const baseTitle = path.basename(req.file.originalname || 'Bai tap moi', ext).replace(/[_-]+/g, ' ').trim();
+  let text = '';
+  try {
+    if (ext === '.txt' || ext === '.md') {
+      text = fs.readFileSync(req.file.path, 'utf8');
+    } else if (ext === '.docx') {
+      const zip = new AdmZip(req.file.path);
+      const xmlEntry = zip.getEntry('word/document.xml');
+      if (!xmlEntry) return res.status(400).json({ error: 'File .docx không hợp lệ.' });
+      const xml = xmlEntry.getData().toString('utf8');
+      text = xml
+        .replace(/<\/w:p>/g, '\n')
+        .replace(/<w:br\s*\/>/g, '\n')
+        .replace(/<w:tab\s*\/>/g, '  ')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    } else {
+      return res.status(400).json({ error: 'Hỗ trợ đọc tự động file .docx, .txt, .md (file PDF/ảnh hãy dùng nút Đính kèm).' });
+    }
+    const lines = text.split('\n').map((s) => s.trim()).filter(Boolean);
+    const title = lines[0] && lines[0].length <= 120 ? lines[0].replace(/^#+\s*/, '') : baseTitle;
+    res.json({ ok: true, title, statementMd: text });
+  } catch (err) {
+    res.status(500).json({ error: `Không đọc được file đề: ${err.message}` });
+  } finally {
+    try { fs.unlinkSync(req.file.path); } catch {}
+  }
+});
+
+router.post('/problems', async (req, res) => {
   const b = req.body || {};
   if (!b.title || !b.statementMd || !b.sourceName) {
     return res.status(400).json({ error: 'Vui lòng nhập đầy đủ Tiêu đề, Đề bài và Nguồn bài gốc.' });
@@ -677,6 +716,28 @@ router.post('/problems', (req, res) => {
           pid,
           b.isRequiredInWeek !== false ? 1 : 0
         );
+      }
+    }
+
+    if (b.notifyZalo) {
+      const recipients = db.prepare('SELECT * FROM zalo_recipients WHERE active = 1 AND is_blocked = 0').all();
+      if (recipients.length > 0) {
+        const publicUrl = config.getPublicUrl();
+        const stars = '⭐'.repeat(Math.max(1, Math.min(5, Number(b.difficulty) || 1)));
+        const msg =
+          `📝 BÀI TẬP MỚI TRÊN THPT PHONG ĐIỀN OJ\n` +
+          `• Bài: [${code}] ${String(b.title).trim()}\n` +
+          `• Độ khó: ${stars}\n` +
+          `• Làm bài tại: ${publicUrl}/problems/${slug}\n` +
+          `Các em vào làm bài ngay nhé!`;
+        for (const r of recipients) {
+          await notifier.sendAndLog({
+            recipientName: r.name,
+            chatId: r.chat_id,
+            content: msg,
+            reportType: 'new_problem',
+          });
+        }
       }
     }
 
