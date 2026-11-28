@@ -50,7 +50,7 @@ export function TopicRadarChart({ items = [] }) {
         })}
         <polygon
           points={polyPoints}
-          className="fill-indigo-500/25 stroke-indigo-500"
+          className="fill-[#3EBED8]/25 stroke-[#3EBED8]"
           strokeWidth="2"
         />
       </svg>
@@ -125,13 +125,13 @@ export function downloadCredentialCardPng({ fullName, username, password, loginU
 
   ctx.fillStyle = '#e0e7ff';
   ctx.font = '20px monospace';
-  ctx.fillText(`🔗 Trang web : ${loginUrl}`, 42, 178);
-  ctx.fillText(`👤 Tài khoản : ${username}`, 42, 222);
-  ctx.fillText(`🔑 Mật khẩu  : ${password}`, 42, 266);
+  ctx.fillText(`Trang web : ${loginUrl}`, 42, 178);
+  ctx.fillText(`Tài khoản : ${username}`, 42, 222);
+  ctx.fillText(`Mật khẩu  : ${password}`, 42, 266);
 
   ctx.fillStyle = '#fde68a';
   ctx.font = '15px sans-serif';
-  ctx.fillText('⚡ Chỉ tiêu mỗi ngày: Tối thiểu 5 bài AC mới. Đăng nhập và đổi mật khẩu sau khi nhận thẻ!', 42, 326);
+  ctx.fillText('Chỉ tiêu mỗi ngày: Tối thiểu 5 bài AC mới. Đăng nhập và đổi mật khẩu sau khi nhận thẻ!', 42, 326);
 
   const link = document.createElement('a');
   link.download = `the-tai-khoan-${username}.png`;

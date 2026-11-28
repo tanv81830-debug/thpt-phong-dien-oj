@@ -111,7 +111,7 @@ export default function Layout({ children, fullWidth = false }) {
               );
             })}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <Link to="/change-password" onClick={() => setMobileOpen(false)} className="text-xs text-indigo-500">
+              <Link to="/change-password" onClick={() => setMobileOpen(false)} className="text-xs text-[#2396AE]">
                 Đổi mật khẩu
               </Link>
               <button onClick={logout} className="text-xs text-rose-500 font-semibold">

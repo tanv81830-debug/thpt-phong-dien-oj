@@ -192,7 +192,7 @@ export function ChangePasswordPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold"
+          className="w-full py-2 rounded-lg bg-[#3EBED8] hover:bg-[#3EBED8] text-white text-sm font-semibold"
         >
           {busy ? 'Đang lưu...' : 'Cập nhật mật khẩu'}
         </button>

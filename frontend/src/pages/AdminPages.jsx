@@ -172,7 +172,7 @@ function AdminProgressTab() {
                     <div className="font-bold">{st.full_name}</div>
                     <div className="text-[11px] text-slate-500">@{st.username} · Đang ở Tuần {st.current_week}</div>
                   </td>
-                  <td className="py-3 px-2 text-center font-mono font-bold text-indigo-500">{st.total_ac}</td>
+                  <td className="py-3 px-2 text-center font-mono font-bold text-[#2396AE]">{st.total_ac}</td>
                   {st.weekCells.map((c) => (
                     <td key={c.weekNumber} className="py-3 px-1.5 text-center">
                       <span className={`inline-block w-full py-1 px-1.5 rounded-lg border font-mono font-bold text-[11px] ${cellColor(c.color)}`}>
@@ -188,7 +188,7 @@ function AdminProgressTab() {
       </div>
 
       {selectedStudent && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/40 p-6 space-y-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-[#3EBED8]/40 p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
               <h3 className="text-lg font-bold">
@@ -198,7 +198,7 @@ function AdminProgressTab() {
                 Đăng nhập gần nhất: {selectedStudent.student.last_login_at ? new Date(selectedStudent.student.last_login_at).toLocaleString('vi-VN') : 'Chưa đăng nhập'} · Tổng thời gian hoạt động: {Math.round((selectedStudent.student.active_seconds || 0) / 60)} phút
               </p>
             </div>
-            <button onClick={() => setSelectedStudent(null)} className="text-xs text-slate-500 hover:text-rose-500">Đóng chi tiết ✕</button>
+            <button onClick={() => setSelectedStudent(null)} className="text-xs text-slate-500 hover:text-rose-500">Đóng chi tiết </button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -221,7 +221,7 @@ function AdminProgressTab() {
                     placeholder="Ví dụ: Em cần ôn kỹ thêm Quy hoạch động Cái túi ở Tuần 5..."
                     className="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs"
                   />
-                  <button onClick={saveTeacherNote} className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold">
+                  <button onClick={saveTeacherNote} className="px-4 py-2 rounded-lg bg-[#3EBED8] text-white text-xs font-semibold">
                     Lưu nhận xét
                   </button>
                 </div>
@@ -298,7 +298,7 @@ function AdminProgressTab() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center">
               <div className="font-bold">Bài nộp #{subModal.id} của {subModal.fullName} ({subModal.verdict})</div>
-              <button onClick={() => setSubModal(null)} className="text-xs text-rose-500">Đóng ✕</button>
+              <button onClick={() => setSubModal(null)} className="text-xs text-rose-500">Đóng </button>
             </div>
             <pre className="p-4 rounded-xl bg-slate-950 text-slate-100 text-xs font-mono overflow-x-auto">{subModal.sourceCode}</pre>
           </div>
@@ -440,8 +440,7 @@ function AdminStudentsTab() {
               className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono"
             />
             <button type="button" onClick={genRandomPass} title="Tự sinh mật khẩu" className="px-2 rounded-lg bg-slate-200 dark:bg-slate-800">
-              🎲
-            </button>
+              </button>
           </div>
           <select
             value={form.classId}
@@ -462,15 +461,15 @@ function AdminStudentsTab() {
             placeholder="Chỉ tiêu/ngày"
             className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"
           />
-          <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center justify-center gap-1">
+          <button type="submit" className="px-4 py-2 rounded-lg bg-[#3EBED8] hover:bg-[#3EBED8] text-white font-bold flex items-center justify-center gap-1">
             <Plus className="w-4 h-4" /> Tạo tài khoản
           </button>
         </form>
 
         {card && (
-          <div className="p-4 rounded-xl bg-indigo-950 text-indigo-100 border border-indigo-500/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 rounded-xl bg-[#3EBED8] text-[#3EBED8] border border-[#3EBED8]/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1 text-xs font-mono">
-              <div className="font-sans font-bold text-sm text-white">🎫 Thẻ thông tin đăng nhập (Gửi qua Zalo cho học sinh)</div>
+              <div className="font-sans font-bold text-sm text-white">Thẻ thông tin đăng nhập (Gửi qua Zalo cho học sinh)</div>
               <div>Họ tên: <strong>{card.fullName}</strong></div>
               <div>Link web: <strong>{card.loginUrl}</strong></div>
               <div>Username: <strong>{card.username}</strong> · Mật khẩu: <strong className="text-amber-300">{card.password}</strong></div>
@@ -483,7 +482,7 @@ function AdminStudentsTab() {
                   );
                   alert('Đã copy thông tin đăng nhập!');
                 }}
-                className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1"
+                className="px-3 py-2 rounded-lg bg-[#3EBED8] text-white text-xs font-semibold flex items-center gap-1"
               >
                 <Copy className="w-3.5 h-3.5" /> Copy gửi Zalo
               </button>
@@ -558,7 +557,7 @@ function AdminStudentsTab() {
                     {st.is_locked ? <Unlock className="w-3.5 h-3.5 text-emerald-500" /> : <Lock className="w-3.5 h-3.5 text-amber-500" />}
                   </button>
                   <button onClick={() => resetPass(st)} title="Reset mật khẩu" className="p-1.5 rounded bg-slate-100 dark:bg-slate-800">
-                    <RefreshCw className="w-3.5 h-3.5 text-indigo-500" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#2396AE]" />
                   </button>
                   <button onClick={() => removeStudent(st)} title="Xóa" className="p-1.5 rounded bg-slate-100 dark:bg-slate-800">
                     <Trash2 className="w-3.5 h-3.5 text-rose-500" />
@@ -695,10 +694,10 @@ function AdminProblemsTab() {
       }),
     });
     if (res.verified) {
-      setVerifyMsg(`✅ Lời giải chuẩn đạt AC (${res.result.passedTests}/${res.result.totalTests} test)! Đề bài đã được XUẤT BẢN.`);
+      setVerifyMsg(`Lời giải chuẩn đạt AC (${res.result.passedTests}/${res.result.totalTests} test)! Đề bài đã được XUẤT BẢN.`);
       load();
     } else {
-      setVerifyMsg(`❌ Lời giải chuẩn chưa đạt AC (${res.result.verdict} - ${res.result.passedTests}/${res.result.totalTests}). Chưa thể xuất bản.`);
+      setVerifyMsg(`Lời giải chuẩn chưa đạt AC (${res.result.verdict} - ${res.result.passedTests}/${res.result.totalTests}). Chưa thể xuất bản.`);
     }
   };
 
@@ -731,7 +730,7 @@ function AdminProblemsTab() {
               setVerifyMsg('');
               setShowEditor(!showEditor);
             }}
-            className="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-[#3EBED8] text-white text-xs font-bold flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" /> Soạn đề mới trên Web
           </button>
@@ -752,7 +751,7 @@ function AdminProblemsTab() {
       </div>
 
       {showEditor && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/40 p-6 space-y-4 text-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-[#3EBED8]/40 p-6 space-y-4 text-xs">
           <h3 className="text-base font-bold">Trình soạn Đề bài (Markdown + LaTeX + Bộ test + Kiểm chứng AC)</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <input
@@ -828,7 +827,7 @@ function AdminProblemsTab() {
               </>
             )}
             <label className="px-3 py-2 rounded-lg bg-[#BEDEFF]/50 hover:bg-[#BEDEFF]/80 text-slate-900 font-medium cursor-pointer text-center">
-              📄 Đọc file đề (.docx / .txt / .md)
+              Đọc file đề (.docx / .txt / .md)
               <input
                 type="file"
                 accept=".docx,.txt,.md"
@@ -855,7 +854,7 @@ function AdminProblemsTab() {
               />
             </label>
             <label className="px-3 py-2 rounded-lg bg-slate-100 cursor-pointer text-center">
-              📎 Đính kèm PDF/Ảnh đề scan {draft.attachmentUrl ? '✅' : ''}
+              Đính kèm PDF/Ảnh đề scan {draft.attachmentUrl ? '' : ''}
               <input type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" onChange={handleAttachmentUpload} className="hidden" />
             </label>
             {!draft.id && (
@@ -943,7 +942,7 @@ function AdminProblemsTab() {
             ))}
           </div>
 
-          {verifyMsg && <div className="p-3 rounded-xl bg-indigo-500/15 text-indigo-400 font-semibold">{verifyMsg}</div>}
+          {verifyMsg && <div className="p-3 rounded-xl bg-[#3EBED8]/15 text-[#2396AE] font-semibold">{verifyMsg}</div>}
 
           <div className="flex flex-wrap gap-2 pt-2">
             <button onClick={saveDraftProblem} className="px-4 py-2 rounded-xl bg-slate-700 text-white font-bold">
@@ -961,7 +960,7 @@ function AdminProblemsTab() {
 
       {/* Quick Assignment Bar */}
       <form onSubmit={handleAssignSubmit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center gap-3 text-xs">
-        <span className="font-bold">📌 Giao bài ({assignSelected.length} bài đã chọn):</span>
+        <span className="font-bold">Giao bài ({assignSelected.length} bài đã chọn):</span>
         <select
           value={assignForm.userId}
           onChange={(e) => setAssignForm({ ...assignForm, userId: e.target.value })}
@@ -993,7 +992,7 @@ function AdminProblemsTab() {
           onChange={(e) => setAssignForm({ ...assignForm, note: e.target.value })}
           className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 flex-1 min-w-[160px]"
         />
-        <button type="submit" className="px-4 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">
+        <button type="submit" className="px-4 py-1.5 rounded-lg bg-[#3EBED8] text-white font-bold">
           Giao ngay
         </button>
       </form>
@@ -1154,14 +1153,14 @@ function AdminContestsTab() {
                     })
                   }
                 />
-                <span className="font-mono text-indigo-500">{p.code}</span>
+                <span className="font-mono text-[#2396AE]">{p.code}</span>
                 <span className="truncate">{p.title}</span>
               </label>
             ))}
           </div>
         </div>
 
-        <button type="submit" className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold">
+        <button type="submit" className="px-4 py-2 rounded-xl bg-[#3EBED8] text-white font-bold">
           Tạo Kỳ thi
         </button>
       </form>
@@ -1324,15 +1323,15 @@ function AdminZaloTab() {
         {/* 1. TEACHER_JOIN_CODE Self-Registration Config */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-base">🔑 Mã Giáo viên tự đăng ký (TEACHER_JOIN_CODE)</h3>
-            <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500 font-mono text-[10px]">
+            <h3 className="font-bold text-base">Mã Giáo viên tự đăng ký (TEACHER_JOIN_CODE)</h3>
+            <span className="px-2 py-0.5 rounded bg-[#3EBED8]/15 text-[#2396AE] font-mono text-[10px]">
               Nguồn ưu tiên: {data.joinCodeSource === 'database' ? 'Database (Web)' : '.env'}
             </span>
           </div>
           <p className="text-slate-500 leading-relaxed">
             Giáo viên bồi dưỡng tự kết nối với <strong>"{data.botName}"</strong> mà không cần Admin thao tác:
-            <br />• Chat riêng với bot: <code className="text-indigo-500 font-bold">/dangky &lt;mã&gt; &lt;họ tên&gt;</code>
-            <br />• Thêm bot vào nhóm Zalo giáo viên rồi nhắn: <code className="text-indigo-500 font-bold">/dangkynhom &lt;mã&gt;</code>
+            <br />• Chat riêng với bot: <code className="text-[#2396AE] font-bold">/dangky &lt;mã&gt; &lt;họ tên&gt;</code>
+            <br />• Thêm bot vào nhóm Zalo giáo viên rồi nhắn: <code className="text-[#2396AE] font-bold">/dangkynhom &lt;mã&gt;</code>
             <br />• Đổi mã mới không ảnh hưởng các giáo viên/nhóm đã đăng ký trước đó. Nhập sai 5 lần tự khóa 24 giờ.
           </p>
 
@@ -1363,7 +1362,7 @@ function AdminZaloTab() {
             >
               <Copy className="w-3.5 h-3.5" /> Copy
             </button>
-            <button type="submit" className="px-4 py-2 rounded-lg bg-indigo-600 text-white font-bold">
+            <button type="submit" className="px-4 py-2 rounded-lg bg-[#3EBED8] text-white font-bold">
               Đổi mã
             </button>
           </form>
@@ -1371,7 +1370,7 @@ function AdminZaloTab() {
 
         {/* 2. Quota & Schedule Settings */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-          <h3 className="font-bold text-base">⚙️ Cấu hình Chỉ tiêu hàng ngày & Giờ báo Zalo</h3>
+          <h3 className="font-bold text-base">Cấu hình Chỉ tiêu hàng ngày & Giờ báo Zalo</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-500 mb-1">Chỉ tiêu mặc định (bài AC mới/ngày)</label>
@@ -1462,7 +1461,7 @@ function AdminZaloTab() {
       {/* 3. Recipients Table (Name, Type PRIVATE/GROUP, Registration Method, Date, Status, Actions) */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-bold text-base">📋 Danh sách Người & Nhóm nhận báo cáo Zalo ({data.recipients.length})</h3>
+          <h3 className="font-bold text-base">Danh sách Người & Nhóm nhận báo cáo Zalo ({data.recipients.length})</h3>
           <form onSubmit={addManualRecipient} className="flex flex-wrap items-center gap-2">
             <input
               required
@@ -1486,7 +1485,7 @@ function AdminZaloTab() {
               <option value="PRIVATE">Cá nhân</option>
               <option value="GROUP">Nhóm Zalo</option>
             </select>
-            <button type="submit" className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">
+            <button type="submit" className="px-3 py-1.5 rounded-lg bg-[#3EBED8] text-white font-bold">
               + Thêm thủ công
             </button>
           </form>
@@ -1542,7 +1541,7 @@ function AdminZaloTab() {
                         <button
                           onClick={() => sendTestZalo(r.id)}
                           disabled={sendingTest}
-                          className="px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-500 font-semibold hover:bg-indigo-500/25"
+                          className="px-2.5 py-1 rounded bg-[#3EBED8]/15 text-[#2396AE] font-semibold hover:bg-[#3EBED8]/25"
                         >
                           Gửi thử
                         </button>
@@ -1578,7 +1577,7 @@ function AdminZaloTab() {
 
       {/* 4. Locked chat_ids due to wrong join code attempts */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <h3 className="font-bold text-sm">🛡️ Danh sách chat_id nhập sai mã đăng ký / đang bị khóa 24h</h3>
+        <h3 className="font-bold text-sm">Danh sách chat_id nhập sai mã đăng ký / đang bị khóa 24h</h3>
         {!data.lockedAttempts || data.lockedAttempts.length === 0 ? (
           <div className="text-slate-500">Không có chat_id nào đang bị khóa hoặc nhập sai mã.</div>
         ) : (
@@ -1612,7 +1611,7 @@ function AdminZaloTab() {
 
       {/* 5. Holidays Config */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <h3 className="font-bold text-sm">📅 Danh sách Ngày nghỉ (Lễ, Tết, Ngày thi — không tính phạt chỉ tiêu 5 bài/ngày)</h3>
+        <h3 className="font-bold text-sm">Danh sách Ngày nghỉ (Lễ, Tết, Ngày thi — không tính phạt chỉ tiêu 5 bài/ngày)</h3>
         <form onSubmit={addHoliday} className="flex flex-wrap gap-2">
           <input
             type="date"
@@ -1629,7 +1628,7 @@ function AdminZaloTab() {
             onChange={(e) => setHolidayForm({ ...holidayForm, title: e.target.value })}
             className="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 flex-1"
           />
-          <button type="submit" className="px-4 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">+ Thêm ngày nghỉ</button>
+          <button type="submit" className="px-4 py-1.5 rounded-lg bg-[#3EBED8] text-white font-bold">+ Thêm ngày nghỉ</button>
         </form>
         <div className="flex flex-wrap gap-2">
           {data.holidays.map((h) => (
@@ -1651,7 +1650,7 @@ function AdminZaloTab() {
 
       {/* 6. Notification History Logs */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <h3 className="font-bold text-sm">📜 Lịch sử gửi thông báo Zalo</h3>
+        <h3 className="font-bold text-sm">Lịch sử gửi thông báo Zalo</h3>
         <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-80 overflow-y-auto">
           {data.logs.length === 0 ? (
             <div className="text-slate-500 py-4">Chưa có lịch sử gửi tin nào.</div>
@@ -1713,10 +1712,10 @@ function AdminBackupsTab() {
     <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-bold text-base">💾 Sao lưu tự động Cơ sở dữ liệu SQLite</h3>
+          <h3 className="font-bold text-base">Sao lưu tự động Cơ sở dữ liệu SQLite</h3>
           <p className="text-slate-500">Hệ thống tự động sao lưu lúc 02:00 sáng hàng ngày và giữ lại 14 bản gần nhất trong thư mục <code>backups/</code>.</p>
         </div>
-        <button onClick={triggerNow} className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold">
+        <button onClick={triggerNow} className="px-4 py-2 rounded-xl bg-[#3EBED8] text-white font-bold">
           Sao lưu ngay lập tức
         </button>
       </div>
