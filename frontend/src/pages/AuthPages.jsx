@@ -34,50 +34,52 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4">
-      <div className="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-8 text-slate-100">
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center font-mono text-xl font-extrabold text-white shadow-lg mb-3">
+    <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4">
+      <div className="w-full max-w-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-7 text-zinc-900 dark:text-zinc-100 shadow-sm">
+        <div className="mb-6">
+          <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-mono text-sm font-bold mb-3">
             PĐ
           </div>
-          <h1 className="text-xl font-bold">Hệ thống Luyện thi Tin học</h1>
-          <p className="text-xs text-indigo-300 mt-1">Đội tuyển HSG Tin học · Tin học trẻ · ICPC — THPT Phong Điền</p>
+          <h1 className="text-lg font-semibold tracking-tight">THPT Phong Điền OJ</h1>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Luyện thi HSG Tin học, Tin học trẻ &amp; ICPC
+          </p>
         </div>
 
         {err && (
-          <div className="mb-4 p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs">
+          <div className="mb-4 px-3 py-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs">
             {err}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1">Tên đăng nhập</label>
+            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Tên đăng nhập</label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+              <User className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
               <input
                 type="text"
                 autoFocus
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Nhập username được Giáo viên cấp"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-indigo-500"
+                placeholder="Tên đăng nhập"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-400 transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1">Mật khẩu</label>
+            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Mật khẩu</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-indigo-500"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-400 transition-colors"
               />
             </div>
           </div>
@@ -85,15 +87,15 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 font-semibold text-sm text-white transition shadow-lg"
+            className="w-full py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-900 disabled:opacity-50 font-medium text-sm text-white transition-colors"
           >
-            {busy ? 'Đang xác thực...' : 'Đăng nhập vào hệ thống'}
+            {busy ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400 text-center flex items-center justify-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
-          <span>Hệ thống nội bộ đội tuyển — Tài khoản do Giáo viên phụ trách cấp.</span>
+        <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800 text-[11px] text-zinc-500 flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+          <span>Tài khoản do giáo viên phụ trách cấp.</span>
         </div>
       </div>
     </div>

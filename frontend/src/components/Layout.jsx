@@ -11,30 +11,30 @@ export default function Layout({ children, fullWidth = false }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { to: '/roadmap', label: 'Lộ trình 8 tuần', icon: Map },
-    { to: '/problems', label: 'Kho đề', icon: Code2 },
+    { to: '/', label: 'Tổng quan', icon: LayoutDashboard },
+    { to: '/roadmap', label: 'Lộ trình', icon: Map },
+    { to: '/problems', label: 'Bài tập', icon: Code2 },
     { to: '/topics', label: 'Lý thuyết', icon: BookOpen },
     { to: '/contests', label: 'Kỳ thi', icon: Trophy },
-    { to: '/submissions', label: 'Lịch sử nộp', icon: History },
+    { to: '/submissions', label: 'Bài nộp', icon: History },
   ];
 
   if (user?.role === 'admin') {
-    navItems.push({ to: '/admin', label: 'Quản trị Giáo viên', icon: Shield });
+    navItems.push({ to: '/admin', label: 'Quản trị', icon: Shield });
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      <header className="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+      <header className="sticky top-0 z-40 h-14 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur">
         <div className="max-w-[1600px] mx-auto h-full px-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-6">
-            <Link to="/" className="flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono text-sm font-extrabold">
+            <Link to="/" className="flex items-center gap-2.5 shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-mono text-xs font-bold">
                 PĐ
               </div>
               <div className="leading-tight">
-                <div className="text-sm font-bold text-slate-900 dark:text-white">THPT Phong Điền OJ</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Đội tuyển HSG Tin học</div>
+                <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">THPT Phong Điền OJ</div>
+                <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-normal">Đội tuyển Tin học</div>
               </div>
             </Link>
 
@@ -46,10 +46,10 @@ export default function Layout({ children, fullWidth = false }) {
                   <Link
                     key={it.to}
                     to={it.to}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -60,21 +60,21 @@ export default function Layout({ children, fullWidth = false }) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setDark(!dark)}
               title="Đổi giao diện Sáng/Tối"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
             >
               {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {user && (
-              <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-zinc-200 dark:border-zinc-800">
                 <div className="text-right">
-                  <div className="text-xs font-semibold">{user.fullName}</div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                    @{user.username} · {user.role === 'admin' ? 'Giáo viên Admin' : `Tuần ${user.currentWeek || 1}`}
+                  <div className="text-xs font-medium">{user.fullName}</div>
+                  <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    @{user.username} · {user.role === 'admin' ? 'Giáo viên' : `Tuần ${user.currentWeek || 1}`}
                   </div>
                 </div>
                 <Link

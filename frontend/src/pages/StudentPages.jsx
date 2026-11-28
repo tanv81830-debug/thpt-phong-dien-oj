@@ -26,7 +26,7 @@ export function DashboardPage() {
   };
 
   if (loading || !data) {
-    return <div className="text-sm text-slate-500 py-12 text-center">Đang tải bảng điều khiển cá nhân...</div>;
+    return <div className="text-sm text-zinc-500 py-12 text-center">Đang tải...</div>;
   }
 
   const pctQuota = Math.min(100, Math.round((data.acToday / Math.max(1, data.quota)) * 100));
@@ -35,66 +35,66 @@ export function DashboardPage() {
     <div className="space-y-6">
       {/* Evening 20:00 Reminder Banner */}
       {data.showEveningReminder && (
-        <div className="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <AlertTriangle className="w-6 h-6 text-amber-500 shrink-0" />
+            <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
             <div>
-              <div className="font-bold text-sm text-amber-700 dark:text-amber-300">
-                Nhắc nhở chỉ tiêu tối ({data.reminderTime}): Hôm nay bạn mới đạt {data.acToday}/{data.quota} bài AC mới!
+              <div className="font-semibold text-sm text-amber-800 dark:text-amber-300">
+                Hôm nay mới đạt {data.acToday}/{data.quota} bài AC
               </div>
               <div className="text-xs text-amber-700/80 dark:text-amber-200/80">
-                Hệ thống sẽ tự động tổng hợp gửi báo cáo Zalo cho Giáo viên phụ trách. Hãy hoàn thành đủ {data.quota} bài nhé!
+                Báo cáo sẽ gửi qua Zalo lúc 22:00.
               </div>
             </div>
           </div>
-          <Link to="/problems?status=unsolved" className="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-semibold text-xs shrink-0">
+          <Link to="/problems?status=unsolved" className="px-3 py-1.5 rounded-lg bg-amber-500 text-zinc-950 font-medium text-xs shrink-0">
             Làm bài ngay
           </Link>
         </div>
       )}
 
       {data.teacherNote && (
-        <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-xs">
-          <span className="font-bold text-indigo-600 dark:text-indigo-400">💬 Nhận xét từ Giáo viên: </span>
-          <span>{data.teacherNote}</span>
+        <div className="p-4 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs">
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100">Nhận xét giáo viên: </span>
+          <span className="text-zinc-700 dark:text-zinc-300">{data.teacherNote}</span>
         </div>
       )}
 
       {/* Top Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="md:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="md:col-span-2 p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
           <div className="flex items-center justify-between mb-2">
             <div>
-              <div className="text-xs text-slate-500">Chỉ tiêu luyện tập hôm nay ({data.todayVN})</div>
-              <div className="text-2xl font-extrabold mt-0.5">
-                Hôm nay: <span className="text-indigo-600 dark:text-indigo-400">{data.acToday}/{data.quota}</span> bài
+              <div className="text-xs text-zinc-500">Chỉ tiêu hôm nay ({data.todayVN})</div>
+              <div className="text-2xl font-bold tracking-tight mt-0.5">
+                {data.acToday}/{data.quota} <span className="text-sm font-normal text-zinc-500">bài AC</span>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold text-sm">
-              <Flame className="w-4 h-4 fill-orange-500" />
-              <span>Streak {data.streak} ngày</span>
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 font-semibold text-xs">
+              <Flame className="w-3.5 h-3.5 fill-orange-500" />
+              <span>{data.streak} ngày</span>
             </div>
           </div>
-          <div className="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-3">
+          <div className="w-full h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden mt-3">
             <div
               className={`h-full transition-all duration-500 ${
-                data.acToday >= data.quota ? 'bg-emerald-500' : 'bg-indigo-600'
+                data.acToday >= data.quota ? 'bg-emerald-500' : 'bg-zinc-900 dark:bg-zinc-100'
               }`}
               style={{ width: `${pctQuota}%` }}
             />
           </div>
-          <div className="mt-2 text-[11px] text-slate-500">
+          <div className="mt-2 text-[11px] text-zinc-500">
             {data.isHolidayToday
-              ? '🎉 Hôm nay là ngày nghỉ lễ (không tính phạt chỉ tiêu).'
-              : 'Chỉ tính các bài AC mới lần đầu tiên trong ngày (nộp lại bài cũ đã AC không tính).'}
+              ? 'Hôm nay nghỉ lễ, không tính chỉ tiêu.'
+              : 'Chỉ tính bài AC lần đầu trong ngày.'}
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="text-xs text-slate-500">Tích lũy toàn khóa</div>
-          <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{data.totalAc} bài AC</div>
-          <div className="text-xs text-slate-500 mt-2">
-            Tổng lượt nộp: <strong>{data.totalSub}</strong> · Hoạt động: <strong>{Math.round((data.activeSeconds || 0) / 60)} phút</strong>
+        <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <div className="text-xs text-zinc-500">Tích lũy toàn khóa</div>
+          <div className="text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 mt-1">{data.totalAc} bài AC</div>
+          <div className="text-xs text-zinc-500 mt-2">
+            Lượt nộp: <strong className="text-zinc-900 dark:text-zinc-100">{data.totalSub}</strong> · Học: <strong className="text-zinc-900 dark:text-zinc-100">{Math.round((data.activeSeconds || 0) / 60)} phút</strong>
           </div>
         </div>
 
