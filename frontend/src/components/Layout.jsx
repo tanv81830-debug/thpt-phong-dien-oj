@@ -122,7 +122,7 @@ export default function Layout({ children, fullWidth = false }) {
         )}
       </header>
 
-      <main className={`flex-1 ${fullWidth ? '' : 'max-w-[1440px] w-full mx-auto px-4 py-6'}`}>{children}</main>
+      <main className={`flex-1 ${fullWidth ? '' : 'max-w-[1280px] w-full mx-auto px-4 py-4'}`}>{children}</main>
     </div>
   );
 }
