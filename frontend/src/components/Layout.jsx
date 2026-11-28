@@ -60,16 +60,8 @@ export default function Layout({ children, fullWidth = false }) {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => setDark(!dark)}
-              title="Đổi giao diện Sáng/Tối"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-[#BEDEFF]/45 dark:hover:bg-slate-800 transition-colors"
-            >
-              {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
-            </button>
-
             {user && (
-              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#BEDEFF] dark:border-slate-800">
+              <div className="hidden sm:flex items-center gap-2 pl-2.5 border-l border-[#BEDEFF]">
                 <div className="text-right">
                   <div className="text-xs font-semibold">{user.fullName}</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">

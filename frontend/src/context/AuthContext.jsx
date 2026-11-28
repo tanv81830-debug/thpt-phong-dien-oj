@@ -6,15 +6,13 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem('pd_oj_theme');
-    return saved ? saved === 'dark' : true;
-  });
+  const dark = false;
+  const setDark = () => {};
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('pd_oj_theme', dark ? 'dark' : 'light');
-  }, [dark]);
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('pd_oj_theme', 'light');
+  }, []);
 
   const reloadUser = async () => {
     const tk = getToken();
