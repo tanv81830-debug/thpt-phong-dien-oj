@@ -259,8 +259,9 @@ function runSeed({ forceRebuildTests = false } = {}) {
     const pid = probRow.id;
     problemIdByCode.set(p.code, pid);
 
-    const existingTcCount = db.prepare('SELECT COUNT(*) AS c FROM testcases WHERE problem_id = ?').get(pid).c;
-    if (existingTcCount === 0 || forceRebuildTests) {
+    const existingTc = db.prepare('SELECT input_path FROM testcases WHERE problem_id = ? ORDER BY test_index ASC LIMIT 1').get(pid);
+    const missingOnDisk = !existingTc || !existingTc.input_path || !fs.existsSync(existingTc.input_path);
+    if (missingOnDisk || forceRebuildTests) {
       const tcs = p.genTests();
       const probDir = path.join(config.PROBLEMS_STORAGE_DIR, String(pid));
       fs.rmSync(probDir, { recursive: true, force: true });
