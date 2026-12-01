@@ -57,6 +57,7 @@ app.post('/api/webhook/zalo', async (req, res) => {
 // Auth & Protected API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/external', require('./routes/external'));
 app.use('/api', ojRoutes);
 
 // Uploaded problem attachments (protected by auth token via query or header)
